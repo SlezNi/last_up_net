@@ -1,0 +1,8 @@
+@model CombinedProject.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+<h2>@Model.Name</h2>
+<p>@Model.Description</p>
+<p>Price: @Model.Price</p>
+<p><a href="@Url.Action("Index","Home")">Back to home</a></p>

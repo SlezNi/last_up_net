@@ -1,0 +1,37 @@
+@model CombinedProject.Models.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+<h2>Categories</h2>
+<div>
+    @foreach(var c in Model.Categories)
+    {
+        <div style="display:inline-block;margin:10px;text-align:center;">
+            <a href="@Url.Action("Category","Home", new { id = c.Id })">
+                <img src="@c.ImageUrl" alt="@c.Name" style="width:150px;height:100px;object-fit:cover;" />
+                <div>@c.Name</div>
+            </a>
+        </div>
+    }
+</div>
+
+<h2>Search Products</h2>
+<form method="get" asp-action="Index">
+    <input type="text" name="q" value="@Model.Query" placeholder="Search by name or description" />
+    <button type="submit">Search</button>
+</form>
+
+<h2>Products</h2>
+<table>
+    <thead><tr><th>Name</th><th>Description</th><th>Price</th></tr></thead>
+    <tbody>
+    @foreach(var p in Model.Products)
+    {
+        <tr>
+            <td><a href="@Url.Action("Product","Home", new { id = p.Id })">@p.Name</a></td>
+            <td>@p.Description</td>
+            <td>@p.Price</td>
+        </tr>
+    }
+    </tbody>
+</table>

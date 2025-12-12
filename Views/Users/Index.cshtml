@@ -1,0 +1,26 @@
+@model IEnumerable<CombinedProject.Models.User>
+@{
+    ViewData["Title"] = "Users";
+}
+<h2>Users</h2>
+@if(TempData["Message"] != null) {
+    <div style="color:green">@TempData["Message"]</div>
+}
+<table>
+    <thead><tr><th>ID</th><th>Email</th><th>Name</th><th>Active</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach(var u in Model)
+    {
+        <tr>
+            <td>@u.Id</td>
+            <td>@u.Email</td>
+            <td>@u.FullName</td>
+            <td>@(u.IsActive ? "Yes":"No")</td>
+            <td>
+                <a href="@Url.Action("ChangePassword","Users", new { id = u.Id })">Change Password</a> |
+                <a href="@Url.Action("Delete","Users", new { id = u.Id })">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

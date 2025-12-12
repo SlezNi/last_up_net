@@ -1,0 +1,8 @@
+<!-- ADD THIS somewhere in Views/Shared/_Layout.cshtml inside the nav when user is signed in -->
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <a href="@Url.Action("List","Order")">Мої замовлення</a>
+}

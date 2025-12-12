@@ -1,0 +1,14 @@
+@model CombinedProject.Models.CategoryViewModel
+@{
+    ViewData["Title"] = Model.Category.Name;
+}
+<h2>@Model.Category.Name</h2>
+<img src="@Model.Category.ImageUrl" alt="@Model.Category.Name" style="width:300px;height:200px;object-fit:cover;" />
+
+<h3>Products in this category</h3>
+<ul>
+@foreach(var p in Model.Products)
+{
+    <li><a href="@Url.Action("Product","Home", new { id=p.Id })">@p.Name</a> - @p.Description (@p.Price)</li>
+}
+</ul>
